@@ -7,6 +7,7 @@ import json
 def get_client():
     load_dotenv()
     if not os.getenv("GEMINI_API_KEY"):
+        print("API key is MISSING")
         return None
     
     return genai.Client()
