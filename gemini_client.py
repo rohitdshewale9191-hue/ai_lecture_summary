@@ -7,13 +7,12 @@ import json
 def get_client():
     load_dotenv()
     if not os.getenv("GEMINI_API_KEY"):
-        print("API key is MISSING")
         return None
     
     return genai.Client()
 
 ### To get Input ready FOR gemini###
-youtube_link=str(input("Enter YOUtube Link:"))
+# youtube_link=str(input("Enter YOUtube Link:"))
 def video_part(youtube_link):
    return {"type":"video","uri":youtube_link}
     
@@ -58,15 +57,15 @@ def extract_notes(client, youtube_link,levels, languages, log):
     formatted_prompt = notes_prompt.format(levels, languages)
     input_list=[ video_part(youtube_link),{"type": "text", "text":formatted_prompt}]
     return  call_gemini(client, input_list, log, "notes",notes_schema)
-log=[]
-step="notes"
-levels="intermidate"
-languages="English"
-client=get_client()
-youtube_link=str(input("Enter YOUtube Link:"))
-contents=video_part(youtube_link)
-print(repr(youtube_link))
-answer = extract_notes(
-    client, youtube_link, levels, languages, log
-)
-print(answer)
+if __name__ == "__main__":
+    log=[]
+    step="notes"
+    levels="intermidate"
+    languages="English"
+    client=get_client()
+    youtube_link=str(input("Enter YOUtube Link:"))
+    contents=video_part(youtube_link)
+    answer = extract_notes(
+     client, youtube_link, levels, languages, log
+    )
+    print(answer)

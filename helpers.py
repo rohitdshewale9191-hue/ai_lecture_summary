@@ -12,10 +12,10 @@ def get_clean_id(url):
     else:
          return None
 
-url=str(input("ENter Youtubr Video Link:")).strip()
+# url=str(input("ENter Youtubr Video Link:")).strip()
 def youtube_id(url):
    return get_clean_id(url)       
    
 
-clean_id=youtube_id(url)
-print(clean_id)
+# clean_id=youtube_id(url)
+# print(clean_id)
